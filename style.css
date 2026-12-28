@@ -487,13 +487,15 @@ body:has(#theme-toggle:checked) .theme-btn i::before {
 .projects-container {
     max-width: 1200px;
     margin: auto;
-    display: flex;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
     align-items: stretch;
 }
 
 .project-card {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     background: var(--card);
     border: 1px solid var(--border);
@@ -510,6 +512,37 @@ body:has(#theme-toggle:checked) .theme-btn i::before {
     transform: translateY(-6px);
     border-color: var(--primary);
     box-shadow: 0 10px 25px rgba(168, 85, 247, .15);
+}
+
+/* Real project screenshots, linked to the original-size preview. */
+.project-preview {
+    margin: 0 0 15px;
+}
+.project-preview a {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+}
+.project-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+}
+.project-preview figcaption {
+    margin-top: 7px;
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.4;
+}
+.project-card.has-preview .project-number {
+    position: static;
+    align-self: flex-end;
+    margin-top: -31px;
+    margin-bottom: 18px;
 }
 
 .project-icon {
@@ -534,23 +567,29 @@ body:has(#theme-toggle:checked) .theme-btn i::before {
     font-weight: bold;
 }
 
+.project-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 .project-content h3 {
     color: var(--text);
-    font-size: 17px;
+    font-size: 20px;
     margin-bottom: 5px;
 }
 
 .project-content h4 {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.4;
     margin-bottom: 10px;
 }
 
 .project-content p {
     color: var(--text-light);
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.6;
     margin-bottom: 13px;
 }
 
@@ -567,11 +606,12 @@ body:has(#theme-toggle:checked) .theme-btn i::before {
     background: rgba(168, 85, 247, .08);
     border: 1px solid var(--border);
     color: var(--secondary);
-    font-size: 8px;
+    font-size: 10px;
     font-weight: bold;
 }
 
 .project-buttons {
+    margin-top: auto;
     display: flex;
     gap: 5px;
     flex-wrap: wrap;
@@ -586,7 +626,7 @@ body:has(#theme-toggle:checked) .theme-btn i::before {
     border-radius: 6px;
     background: var(--primary);
     color: white;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: bold;
     transition: .3s ease;
 }
@@ -775,13 +815,7 @@ footer {
         padding-right: 8px !important;
     }
 
-    .projects-container {
-        flex-wrap: wrap;
-    }
 
-    .project-card {
-        flex: 0 0 calc(33.333% - 8px);
-    }
 }
 
 @media (max-width: 900px) {
@@ -830,8 +864,8 @@ footer {
 
 @media (max-width: 750px) {
 
-    .project-card {
-        flex: 0 0 calc(50% - 6px);
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -896,13 +930,12 @@ footer {
     }
 
     .projects-container {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
     }
 
     .project-card {
-        width: 90%;
-        flex: none;
+        width: 100%;
     }
 
     .about-box,
